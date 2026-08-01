@@ -1,0 +1,31 @@
+# Secrets / env
+*.env
+.env
+S8SharedCode/.env
+S8SharedCode/code/.env
+llm_gatewayV8/.env
+
+# Session / memory state
+S8SharedCode/code/state/memory.json
+S8SharedCode/code/state/index.faiss
+S8SharedCode/code/state/index_ids.json
+S8SharedCode/code/state/sessions/
+
+# Logs / debug artifacts
+*.log
+*.db
+*.lock
+*.faiss
+_diag_*.py
+t*.json
+p.json
+run*.log
+
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
