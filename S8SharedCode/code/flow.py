@@ -573,7 +573,29 @@ def main() -> None:
             query = ""
     if not query:
         query = "Say hello in one short sentence."
-    asyncio.run(Executor().run(query, session_id=resume_sid, resume=bool(resume_sid)))
+
+    log_path = Path(__file__).parent / "state" / "run.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    with log_path.open("a", encoding="utf-8") as log_file:
+        log_file.write(f"\n{'=' * 80}\n")
+        log_file.write(f"QUERY: {query}\n")
+        log_file.write(f"{'=' * 80}\n")
+        log_file.flush()
+
+        class _Logger:
+            def write(self, data):
+                sys.__stdout__.write(data)
+                log_file.write(data)
+                log_file.flush()
+            def flush(self):
+                sys.__stdout__.flush()
+                log_file.flush()
+
+        sys.stdout = _Logger()
+        try:
+            asyncio.run(Executor().run(query, session_id=resume_sid, resume=bool(resume_sid)))
+        finally:
+            sys.stdout = sys.__stdout__
 
 
 if __name__ == "__main__":
